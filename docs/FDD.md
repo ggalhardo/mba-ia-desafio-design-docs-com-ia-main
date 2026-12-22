@@ -27,6 +27,7 @@ O Order Management System (OMS) precisa notificar sistemas externos B2B em tempo
 - **Request Body**:
   ```json
   {
+    "customerId": "cust_uuid_456",
     "url": "https://partner.com/webhook",
     "statusFilter": ["PAID", "SHIPPED"]
   }
@@ -49,13 +50,45 @@ O Order Management System (OMS) precisa notificar sistemas externos B2B em tempo
 - **GET** `/webhooks`
 - **Headers**: `Authorization: Bearer <JWT>`
 - **Response Status**: `200 OK`
-- **Response Body**: Array de configurações de webhook.
+- **Response Body**:
+  ```json
+  [
+    {
+      "id": "wh_uuid_123",
+      "customerId": "cust_uuid_456",
+      "url": "https://partner.com/webhook",
+      "statusFilter": ["PAID", "SHIPPED"],
+      "active": true,
+      "createdAt": "2026-05-19T10:00:00.000Z"
+    }
+  ]
+  ```
 
 ### 5.3 Histórico de Entregas
 - **GET** `/webhooks/:id/deliveries`
 - **Headers**: `Authorization: Bearer <JWT>`
 - **Response Status**: `200 OK`
-- **Response Body**: Lista paginada das últimas entregas/tentativas realizadas.
+- **Response Body**:
+  ```json
+  {
+    "webhookId": "wh_uuid_123",
+    "deliveries": [
+      {
+        "id": "del_uuid_999",
+        "eventId": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "attempt": 1,
+        "statusCode": 200,
+        "success": true,
+        "requestBody": {
+          "eventType": "order.status_changed",
+          "orderId": "ord_uuid_789"
+        },
+        "responseBody": "OK",
+        "createdAt": "2026-05-19T10:00:02.000Z"
+      }
+    ]
+  }
+  ```
 
 ### 5.4 Replay de DLQ (Admin)
 - **POST** `/admin/webhooks/dead-letter/:id/replay`
