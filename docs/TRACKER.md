@@ -32,11 +32,11 @@
 | ADR-004 | docs/adrs/ADR-004-at-least-once-com-x-event-id.md | Decisão | Garantia at-least-once com header X-Event-Id | TRANSCRICAO | [09:24] Diego |
 | ADR-005 | docs/adrs/ADR-005-worker-em-processo-separado-polling.md | Decisão | Worker em processo separado com polling de 2s | TRANSCRICAO | [09:09] Diego |
 | ADR-006 | docs/adrs/ADR-006-reuso-padroes-existentes-projeto.md | Decisão | Reuso estrito dos padrões existentes da codebase | CODIGO | src/modules/orders/order.service.ts |
-| PRD-NFR-03 | docs/PRD.md | Requisito Não Funcional | Disponibilidade e isolamento de falhas de rede no worker | TRANSCRICAO | [09:12] Diego |
-| PRD-NFR-04 | docs/PRD.md | Requisito Não Funcional | Segurança criptográfica e integridade HMAC-SHA256 | TRANSCRICAO | [09:20] Sofia |
+| PRD-NFR-03 | docs/PRD.md | Requisito Não Funcional | Worker em processo separado com isolamento de falhas | TRANSCRICAO | [09:11] Diego |
+| PRD-NFR-04 | docs/PRD.md | Requisito Não Funcional | Limite de 64KB de payload nas requisições enviadas | TRANSCRICAO | [09:24] Larissa |
 | RISK-01 | docs/PRD.md / RFC.md | Risco | Indisponibilidade prolongada do endpoint parceiro (Mitigado por Retry/DLQ) | TRANSCRICAO | [09:15] Diego |
 | RISK-02 | docs/PRD.md / RFC.md | Risco | Sobrecarga na tabela Outbox por volume massivo (Mitigado por polling e indexes) | TRANSCRICAO | [09:10] Diego |
-| ERR-01 | docs/FDD.md | Matriz de Erros | WEBHOOK_NOT_FOUND (404) | CODIGO | src/modules/webhooks |
-| ERR-02 | docs/FDD.md | Matriz de Erros | WEBHOOK_INVALID_URL (400) | CODIGO | src/modules/webhooks |
-| ERR-03 | docs/FDD.md | Matriz de Erros | WEBHOOK_SECRET_REQUIRED (400) | CODIGO | src/modules/webhooks |
-| ERR-04 | docs/FDD.md | Matriz de Erros | WEBHOOK_MAX_RETRIES_EXCEEDED (500/DLQ) | CODIGO | src/modules/webhooks |
+| ERR-01 | docs/FDD.md | Matriz de Erros | WEBHOOK_NOT_FOUND (404) | TRANSCRICAO | [09:28] Bruno |
+| ERR-02 | docs/FDD.md | Matriz de Erros | WEBHOOK_INVALID_URL (400) | TRANSCRICAO | [09:28] Bruno |
+| ERR-03 | docs/FDD.md | Matriz de Erros | WEBHOOK_SECRET_REQUIRED (400) | TRANSCRICAO | [09:28] Bruno |
+| ERR-04 | docs/FDD.md | Matriz de Erros | WEBHOOK_MAX_RETRIES_EXCEEDED (500/DLQ) | TRANSCRICAO | [09:17] Larissa |
